@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased
+           dark:bg-slate-900 dark:text-slate-100;
+  }
+
+  h1 {
+    @apply text-lg font-semibold;
+  }
+
+  h2 {
+    @apply text-base font-semibold;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply max-w-[1440px] mx-auto px-10 py-8;
+  }
+
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+
+  .page-title {
+    @apply text-lg font-semibold text-slate-800;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-800
+           rounded-2xl shadow-sm
+           border border-slate-100 dark:border-slate-700;
+  }
+
+  .table {
+    @apply w-full text-sm;
+  }
+
+  .table-head {
+    @apply text-slate-500 border-b;
+  }
+
+  .table-th {
+    @apply px-6 py-4 text-left font-medium;
+  }
+
+  .table-row {
+    @apply border-b last:border-none
+           hover:bg-slate-50 dark:hover:bg-slate-700;
+  }
+
+  .table-td {
+    @apply px-6 py-4 text-slate-700 dark:text-slate-200;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-700;
+  }
+
+  .badge-neutral {
+    @apply bg-gray-100 text-gray-700;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition;
+  }
+
+  .btn-primary {
+    @apply bg-black text-white hover:bg-slate-800;
+  }
+
+  .btn-outline {
+    @apply border border-slate-300 text-slate-700 hover:bg-slate-100;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 border border-slate-200 rounded-full
+           text-sm focus:outline-none focus:ring-2 focus:ring-slate-200;
+  }
+
+  .search-input {
+    @apply pl-10;
+  }
+
+  .pagination {
+    @apply flex items-center gap-2 text-sm text-slate-500;
+  }
+
+  .page-btn {
+    @apply px-3 py-1 rounded-lg hover:bg-slate-100;
+  }
+
+  .page-btn-active {
+    @apply bg-white border border-slate-300;
+  }
+}
+@layer components {
+  .stat-icon {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-sm;
+  }
+
+  .stat-card {
+    @apply bg-white dark:bg-slate-800
+           rounded-2xl p-6
+           border border-slate-100 dark:border-slate-700
+           flex flex-col gap-3;
+  }
+
+  .stat-label {
+    @apply text-sm text-slate-500 dark:text-slate-400;
+  }
+
+ .stat-value {
+    @apply text-2xl font-semibold text-slate-800 dark:text-white;
+  }
+
+  .chart {
+    @apply h-[320px] flex items-end justify-between gap-8;
+  }
+
+  .chart-bar {
+    @apply w-full bg-purple-500 rounded-xl flex items-end justify-center
+           relative transition-all;
+  }
+
+  .chart-bar span {
+    @apply absolute -bottom-8 text-xs text-slate-500;
+  }
+}
+@layer components {
+  .sidebar {
+    @apply w-64 h-screen bg-slate-50 dark:bg-slate-900
+           border-r border-slate-200 dark:border-slate-800
+           px-4 py-6 flex flex-col;
+  }
+
+  .sidebar-logo {
+    @apply px-2 mb-8;
+  }
+
+  .sidebar-menu {
+    @apply flex-1 space-y-2;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm
+           text-slate-600 dark:text-slate-300
+           hover:bg-white dark:hover:bg-slate-800;
+  }
+
+  .sidebar-link.active {
+    @apply bg-white dark:bg-slate-800 shadow-sm font-medium;
+  }
+
+  .user-card {
+    @apply mt-6 p-4 rounded-2xl
+           bg-white dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700;
+  }
+
+  .avatar {
+    @apply w-10 h-10 rounded-full bg-slate-200
+           flex items-center justify-center text-lg;
+  }
+
+  .user-name {
+    @apply text-sm font-medium text-slate-800 dark:text-slate-100;
+  }
+
+  .user-email {
+    @apply text-xs text-slate-500 dark:text-slate-400;
+  }
+
+  .user-action {
+    @apply flex items-center justify-between mt-4 text-sm
+           text-slate-600 dark:text-slate-300;
+  }
+
+  .logout-btn {
+    @apply mt-4 text-sm text-slate-600 dark:text-slate-300
+           hover:text-red-500;
+  }
+
+  .switch {
+    @apply relative inline-block w-10 h-5;
+  }
+
+  .switch input {
+    @apply hidden;
+  }
+
+  .slider {
+    @apply absolute cursor-pointer inset-0 bg-slate-300
+           rounded-full transition;
+  }
+
+  .slider::before {
+    content: "";
+    @apply absolute h-4 w-4 left-0.5 top-0.5 bg-white
+           rounded-full transition;
+  }
+
+  input:checked + .slider {
+    @apply bg-slate-800;
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+}
+
+.input {
+  @apply w-full px-4 py-2 rounded-lg border
+         bg-white text-slate-700 border-slate-200
+         dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700
+         focus:outline-none focus:ring-2 focus:ring-slate-300
+         dark:focus:ring-slate-600;
+}
